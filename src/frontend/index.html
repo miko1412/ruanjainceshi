@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>链上论坛 - 轻量级去中心化论坛系统</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="ethers.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>链上论坛</h1>
+    <div class="account-box">
+      <span id="account">未连接钱包</span>
+      <button id="btnConnect" class="btn">连接钱包</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 发帖 -->
+    <section class="card" id="compose">
+      <h2>发布新帖子</h2>
+      <input id="postTitle" type="text" maxlength="100" placeholder="帖子标题（不超过100字）" />
+      <textarea id="postContent" rows="4" maxlength="2000" placeholder="帖子正文（不超过2000字）"></textarea>
+      <button id="btnCreatePost" class="btn primary">发布帖子</button>
+    </section>
+
+    <!-- 帖子列表 -->
+    <section class="card" id="listSection">
+      <h2>帖子列表</h2>
+      <div id="postList" class="post-list">
+        <p class="muted">加载中……</p>
+      </div>
+    </section>
+
+    <!-- 帖子详情 -->
+    <section class="card hidden" id="detailSection">
+      <button id="btnBack" class="btn">返回列表</button>
+      <div id="detailBody"></div>
+
+      <div class="comment-box">
+        <h3>发表评论</h3>
+        <textarea id="commentContent" rows="2" maxlength="1000" placeholder="写下你的评论（不超过1000字）"></textarea>
+        <button id="btnAddComment" class="btn primary">发送评论</button>
+      </div>
+
+      <h3>评论区</h3>
+      <div id="commentList" class="comment-list"></div>
+    </section>
+
+    <!-- 核验入口 -->
+    <section class="card" id="verifySection">
+      <h2>内容核验</h2>
+      <p class="muted">输入帖子或评论标识，从链上读取记录并与展示内容比对，确认内容存在且未被改动。</p>
+      <div class="verify-row">
+        <select id="verifyType">
+          <option value="1">帖子</option>
+          <option value="2">评论</option>
+        </select>
+        <input id="verifyId" type="number" min="1" placeholder="标识 ID" />
+        <button id="btnVerify" class="btn primary">查询并核验</button>
+      </div>
+      <div id="verifyResult" class="verify-result"></div>
+    </section>
+
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

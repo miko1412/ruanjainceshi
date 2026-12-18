@@ -1,0 +1,16 @@
+{
+  "name": "dapp-forum",
+  "version": "1.0.0",
+  "description": "基于智能合约的 PoC 演示项目：帖子与评论上链存储、不可篡改、可独立核验，支持点赞 / 点踩（可切换、可撤销）。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ethers": "^6.13.4",
+    "solc": "^0.8.20"
+  }
+}
